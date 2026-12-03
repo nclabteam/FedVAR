@@ -1,0 +1,6 @@
+skateboard/01_0030 0 408 12
+skateboard/08_0044 0 312 12
+skateboard/04_0050 0 336 12
+skateboard/08_0178 0 264 12
+skateboard/01_0076 0 264 12
+skateboard/08_0179 0 336 12

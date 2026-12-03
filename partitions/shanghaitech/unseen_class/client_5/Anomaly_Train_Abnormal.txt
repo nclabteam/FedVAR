@@ -1,0 +1,4 @@
+fighting/01_0026 0 504 4
+fighting/07_0047 0 600 4
+fighting/03_0060 0 384 4
+fighting/07_0049 0 480 4

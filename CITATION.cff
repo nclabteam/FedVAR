@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the FedVAR paper."
+title: "FedVAR: Prototype-Aligned Federated Framework for Video Anomaly Recognition"
+type: software
+license: MIT
+authors:
+  - family-names: Haider
+    given-names: Ghani
+  - family-names: Kundroo
+    given-names: Majid
+  - family-names: Eom
+    given-names: Boyun
+  - family-names: Park
+    given-names: Dong-Hwan
+  - family-names: Chen
+    given-names: Chen
+  - family-names: Kim
+    given-names: Taehong
+preferred-citation:
+  type: article
+  title: "FedVAR: Prototype-aligned federated framework for Video Anomaly Recognition"
+  authors:
+    - family-names: Haider
+      given-names: Ghani
+    - family-names: Kundroo
+      given-names: Majid
+    - family-names: Eom
+      given-names: Boyun
+    - family-names: Park
+      given-names: Dong-Hwan
+    - family-names: Chen
+      given-names: Chen
+    - family-names: Kim
+      given-names: Taehong
+  journal: "Future Generation Computer Systems"
+  volume: 186
+  start: 108745
+  year: 2027
+  issn: "0167-739X"
+  doi: "10.1016/j.future.2026.108745"
+  url: "https://www.sciencedirect.com/science/article/pii/S0167739X26003791"

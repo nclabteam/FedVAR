@@ -1,0 +1,57 @@
+# Model and data settings for XD-Violence.
+# Paths are relative and resolved in fedvar/paths.py:
+#   data.features_dir  -> relative to the data root (run config "data-root" / $FEDVAR_DATA_ROOT)
+#   data.labels_file   -> relative to the fedvar package directory
+
+data:
+  features_dir: XD-Violence/Image-Features
+  labels_file: model/labels/xd_labels.csv
+  num_classes: 7
+  normal_id: 4
+  num_segments: 32
+  seg_length: 16
+  batch_size: 32
+  batch_size_test: 1
+  num_workers: 10
+  pin_memory: false
+  stride: 1
+  ncrops: 1
+
+net:
+  arch: ViT-B/16
+  n_ctx: 8
+  ctx_init: ""
+  # shared_context is set from the run config option "shared-context".
+  seg_length: 16
+  num_segments: 32
+  select_idx_dropout_topk: 0.7
+  select_idx_dropout_bottomk: 0.7
+  num_topk: 3
+  num_bottomk: 3
+  heads: 8
+  dim_heads: null
+  depth: 1
+  emb_size: 128
+  concat_features: false
+  stride: 1
+  ncrops: 1
+
+loss:
+  num_topk: 3
+  lambda_dir_abn: 1.0
+  lambda_dir_nor: 1.0
+  lambda_topk_abn: 1.0
+  lambda_bottomk_abn: 1.0
+  lambda_topk_nor: 1.0
+  lambda_smooth: 8.0e-4
+  lambda_sparse: 8.0e-3
+  frames_per_segment: 16
+  num_segments: 32
+
+optimizer:
+  weight_decay: 0.2
+
+solver:
+  lr: 5.0e-6
+  prompt_learner_ratio: 1
+  temporal_model_ratio: 1

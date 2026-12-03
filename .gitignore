@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Data, features and model weights (never commit these)
+data/
+datasets/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.tar
+*.tar.gz
+*.zip
+
+# Run outputs and logs
+out/
+outputs/
+logs/
+lightning_logs/
+wandb/
+*.log
+
+# Backups and editor files
+*.bak
+*.swp
+.vscode/
+.idea/
+.DS_Store
+.env
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc

@@ -1,0 +1,14 @@
+{
+    "num_clients": 10,
+    "noisy_fraction": 0.4,
+    "noise_ratio": 0.2,
+    "noisy_clients": [
+        1,
+        9,
+        6,
+        2
+    ],
+    "swap_based": true,
+    "total_normal": 800,
+    "total_abnormal": 810
+}

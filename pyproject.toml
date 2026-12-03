@@ -1,0 +1,116 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fedvar"
+version = "1.0.0"
+description = "FedVAR: Prototype-Aligned Federated Framework for Video Anomaly Recognition"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "flwr[simulation]==1.17.0",
+    "typer>=0.12.5,<0.13",      # flwr 1.17's CLI needs typer 0.12 ...
+    "click>=8.0,<8.2",          # ... which breaks with click 8.2
+    "torch>=2.1,<2.6",          # install the CUDA build for your machine first (see README)
+    "torchvision>=0.16,<0.21",  # used by the bundled CLIP loader
+    "pytorch-lightning>=2.1,<2.6",
+    "torchmetrics>=1.2,<1.8",
+    "axial-attention==0.6.1",
+    "einops>=0.7,<0.9",
+    "dotmap>=1.3,<1.4",
+    "ftfy>=6.1,<7",
+    "regex>=2023.0",
+    "numpy>=1.26,<2.3",
+    "pandas>=2.0,<2.3",
+    "pyyaml>=6.0,<7",
+    "matplotlib>=3.7,<3.11",
+    "seaborn>=0.13,<0.14",
+    "packaging>=23.0",
+    "tqdm>=4.65",
+    "pillow>=10.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fedvar"]
+
+[tool.flwr.app]
+publisher = "fedvar"
+
+[tool.flwr.app.components]
+serverapp = "fedvar.server_app:app"
+clientapp = "fedvar.client_app:app"
+
+# Run options. Defaults are the paper's main setting (UCF-Crime, random split, FedAvg).
+# Override any of them with: flwr run . <federation> --run-config 'key=value key2=value2'
+# The federation must have as many SuperNodes as the partition has clients (see below).
+[tool.flwr.app.config]
+dataset = "UCFCrime"                # UCFCrime | XD-Violence | shanghaitech
+partition-scheme = "random_split"   # folder under partitions/<dataset>/
+strategy = "fedavg"                 # fedavg | fedavgm | fedyogi | fedmedian
+num-server-rounds = 20
+local-epochs = 10
+fraction-fit = 1.0                  # client participation ratio per round
+seed = 14                           # the paper averages seeds 14, 72 and 110
+prototype = "global"                # global: shared m_g (FedVAR) | local: each client's own m_i (ablation)
+shared-context = false              # true: one prompt context shared by all classes
+test-dataset = ""                   # cross-domain: evaluate on another dataset ("" = same as dataset)
+data-root = ""                      # folder with <dataset>/Image-Features ("" = $FEDVAR_DATA_ROOT or ./data)
+partitions-root = "partitions"
+output-dir = "out"
+
+# One federation per dataset / partition scheme, with num-supernodes = number of clients.
+# Each client gets a quarter of a GPU; change client-resources to fit your machine.
+[tool.flwr.federations]
+default = "ucf-random"
+
+[tool.flwr.federations.ucf-random]  # UCFCrime random_split and random_split_noisy_*
+options.num-supernodes = 10
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.ucf-event]
+options.num-supernodes = 13
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.ucf-scene]
+options.num-supernodes = 9
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.ucf-unseen]
+options.num-supernodes = 7
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.xd-random]
+options.num-supernodes = 10
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.xd-event]
+options.num-supernodes = 6
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.xd-scene]
+options.num-supernodes = 13
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.xd-unseen]
+options.num-supernodes = 3
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.sht-random]
+options.num-supernodes = 10
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
+
+[tool.flwr.federations.sht-unseen]
+options.num-supernodes = 7
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.25
